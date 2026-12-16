@@ -50,6 +50,8 @@ jobs:
       - run: pnpm test:pg
         env:
           TEST_STANDALONE: '1'
+          # The suites need open registration; the real deadline (2026-10-31) has passed. Closed-state tests set their own.
+          MENTOR_DEADLINE: '2099-12-31T23:59:59.999Z'
           MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
       # The ops recovery/limits/preflight suites need their OWN disposable PostgreSQL 16 cluster (initdb, crash
       # restart, login-time role settings): server binaries only; the cluster runs as the runner user, never as a service.
@@ -68,6 +70,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
         env:
+          MENTOR_DEADLINE: '2099-12-31T23:59:59.999Z'
           MIGRATION_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/postgres
       # Native ARM build, never pushed. The label carries the exact commit of this checkout.
       - name: Build the production image (local only)
